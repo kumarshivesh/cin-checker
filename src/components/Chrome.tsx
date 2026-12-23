@@ -1,4 +1,6 @@
 // The frame around the page: header, "Good to know", footer and toast.
+import { ArrowUpRight } from 'lucide-react'
+import { AUTHOR, REPO_URL } from '../lib/site'
 
 export function Logo({ className = '' }: { className?: string }) {
   return (
@@ -65,8 +67,20 @@ export function GoodToKnow() {
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-gray-200/80">
-      <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-gray-500 sm:px-6">
-        A take-home project for FileSure. Not an official FileSure or MCA service.
+      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-sm text-gray-500 sm:flex-row sm:items-start sm:justify-between sm:gap-8 sm:px-6">
+        <p className="max-w-xl">
+          Built by {AUTHOR} as a take-home project for FileSure. Not an official FileSure or MCA service.
+        </p>
+        <a
+          href={REPO_URL}
+          className="inline-flex shrink-0 items-center gap-1 font-medium text-gray-600 hover:text-ink"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Source code
+          <ArrowUpRight className="size-4" aria-hidden />
+          <span className="sr-only">(opens GitHub in a new tab)</span>
+        </a>
       </div>
     </footer>
   )
