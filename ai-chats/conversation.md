@@ -1,12 +1,11 @@
 # The main conversation, in readable form
 
-A readable copy of [the full log](59da6495-4395-44aa-a9c6-627744dce88e.jsonl), made by [make-readable.py](make-readable.py). The log is the unedited record. This copy shows what the chat showed.
+Made by a script from Claude Code's log of the session, with nothing edited by hand. It shows what the chat showed. See [README.md](README.md) for why the raw log isn't here.
 
 - **Covers:** 23 Dec 2026, 07:47 to 12:12. All times are IST.
 - **Kept:** the user's 16 messages, every reply Claude wrote, Claude's multiple-choice questions with the answers, and Claude Code's notices. Context that Claude Code attached to a message is in a collapsed section under it.
-- **Counted, not shown:** 349 tool calls, such as commands, file edits, web pages read and browser actions. Their input and output are in the full log.
-- **Left out:** Claude's thinking and Claude Code's own records. Both stay in the full log.
-- **Helper agents:** their conversations are in the [subagents](59da6495-4395-44aa-a9c6-627744dce88e/subagents/) folder.
+- **Counted, not shown:** 349 tool calls, such as commands, file edits, web pages read and browser actions.
+- **Left out:** Claude's thinking, Claude Code's own records, and the four helper agents that read web pages during research.
 
 ## Messages
 
