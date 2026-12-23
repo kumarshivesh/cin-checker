@@ -85,3 +85,20 @@ Each doubling took 4× longer. A pasted line of a few hundred thousand character
 **Fix:** Switched to Source Code Pro, whose dotted zero sits clearly apart from the letter O.
 
 **Lesson:** Same as #3: do not trust a model's memory of a detail that can be checked in a minute.
+
+---
+
+## 7. Testing the live page against the brief found 7 more gaps
+
+**What happened:** All 120 tests passed and the page was live. A structured browser test of the live page found 7 gaps: 98 checks, each tied to a line of the brief. Full details are in [docs/browser-test-report.md](docs/browser-test-report.md). The two that matter most:
+
+- **Look-alike letters from other alphabets.** A Cyrillic `Р` that looks exactly like `P` got the message "Character 13 is "Р", but the company type code can only have letters", which makes no sense to someone looking at what seems to be a P. The brief demands "exactly what is wrong". The page now says "a Cyrillic letter that looks like the English P" and offers the fix.
+- **LLPs and "listed or unlisted".** The page said "An LLPIN has no listing", which reads as "unknown". The correct answer is that an LLP is never listed, because it has no shares. It now says "Not listed".
+
+The other five: two IDs on one line got glued together, two links were too small to tap, the tablet paste box made iPads zoom in, three greys failed contrast, and the page was blank with JavaScript off.
+
+**How it was caught:** Each requirement in the brief was turned into a check on the live page, rather than checking only what the code was designed to do.
+
+**Fix:** All 7 were fixed (with 10 new tests), deployed, and re-tested on the live page. A 91-input regression run after the fix had no failures.
+
+**Lesson:** Test against the requirements, not against the implementation. The tests were written from the spec, and the spec had blind spots.
