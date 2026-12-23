@@ -54,3 +54,34 @@ Each doubling took 4× longer. A pasted line of a few hundred thousand character
 **Fix:** The end is now stripped with a simple loop that walks back from the last character, which takes linear time. The tidy rounds are also capped at 5. A new test feeds 300,000 dots + "A" and must finish in under 500 ms (`src/checker/tidy.test.ts`).
 
 **Lesson:** Passing tests only prove the cases someone thought of. Read the code against the brief ("very long input") as well.
+
+---
+
+## 5. Copying a CIN from the results gave line breaks between its parts
+
+**What happened:** The results show each CIN split into parts (`L 17110 MH 1973 PLC 019786`). The AI built this with flex layout and wrote a code comment promising that "a copied CIN has no spaces in it", because the gaps were margins rather than space characters.
+
+**How it was caught:** By selecting each ID in the running page in Chrome and reading what the browser would copy. It came out as `L⏎17110⏎MH⏎1973⏎PLC⏎019786`. The browser treats each part of a flex layout like a block and puts a line break between them. Someone pasting that CIN into another system would get a broken ID.
+
+**Fix:** Plain inline spans: the margin still shows the gap, but nothing extra is copied. All 8 example IDs were re-checked in the browser and now copy exactly.
+
+**Lesson:** A comment that says what the code does is a claim, and needs testing like the code.
+
+---
+
+## 6. The "dotted zero" font did not have a dotted zero
+
+**What happened:** The whole point of the monospace font is that the letter O and the digit 0 look different. That difference is exactly the typo this tool catches (`PLCO19786`). The AI picked JetBrains Mono and wrote in the CSS that it has "a dotted zero". From memory.
+
+**How it was caught:** By rendering `O0 I1l S5 B8` large in the real page. In this build of JetBrains Mono, O and 0 look almost the same, and turning on its OpenType `zero` feature changed nothing. The same test was then run on three other fonts:
+
+| Font | Zero |
+|---|---|
+| JetBrains Mono | plain, looks like O |
+| Source Code Pro | dotted |
+| Roboto Mono | slashed |
+| Red Hat Mono | slashed |
+
+**Fix:** Switched to Source Code Pro, whose dotted zero sits clearly apart from the letter O.
+
+**Lesson:** Same as #3: do not trust a model's memory of a detail that can be checked in a minute.

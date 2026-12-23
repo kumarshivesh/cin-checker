@@ -19,7 +19,7 @@ Every entry gets one of three results:
 | Result | Meaning |
 |---|---|
 | **Valid** | Every part follows the format. |
-| **Check** | The format is correct, but something is unusual and worth a second look, such as a listed private company. These can be real, so they are not marked invalid. |
+| **Check** (shown as **Review** on the page) | The format is correct, but something is unusual and worth a second look, such as a listed private company. These can be real, so they are not marked invalid. |
 | **Invalid** | At least one part breaks the format. The checker names the part and the character position, and suggests a fix where it can. |
 
 ---
