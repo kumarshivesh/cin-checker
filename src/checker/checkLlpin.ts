@@ -2,7 +2,7 @@
 // (docs/cin-format.md §6).
 import { suggestLookalikeFix, type WrongChar } from './lookalikes'
 import type { IdCheck, Issue } from './types'
-import { describeChar, isDigit, isLetter, listNumbers, partStatus, verdictFor } from './util'
+import { describeChar, isDigit, isForeignLetter, isLetter, listNumbers, partStatus, verdictFor } from './util'
 
 const LLPIN = /^([A-Z]{3})-?(\d{4})$/
 
@@ -31,6 +31,8 @@ function checkByPosition(compact: string): IdCheck {
   const group = (want: 'letter' | 'digit', part: string, rule: string) => {
     const here = wrong.filter((w) => w.want === want)
     if (here.length === 0) return
+    // "English letters" when the wrong character is itself a letter, like Cyrillic А.
+    if (want === 'letter' && here.some((w) => isForeignLetter(compact[w.index]))) rule = rule.replace('letters', 'English letters')
     const positions = here.map((w) => w.position)
     const message =
       here.length === 1

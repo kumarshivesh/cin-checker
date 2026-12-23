@@ -13,7 +13,7 @@ export function ResultCard({ result, onFix }: { result: EntryResult; onFix: (res
     <li className="border-t border-gray-100 px-4 py-4 first:border-t-0 sm:px-5 sm:odd:border-r sm:nth-2:border-t-0">
       <div className="flex items-center justify-between gap-3">
         <StatusBadge verdict={result.verdict} />
-        <span className="font-mono text-xs text-gray-400">Line {result.line}</span>
+        <span className="font-mono text-xs text-gray-500">Line {result.line}</span>
       </div>
       <div className="mt-2.5">
         <SegmentedId result={result} />
@@ -34,7 +34,10 @@ export function ResultCard({ result, onFix }: { result: EntryResult; onFix: (res
               <Fact label="Year" value={fields.year} />
             </>
           ) : (
-            <Fact label="Listing, state, year" value="Not in an LLPIN" muted />
+            <>
+              <Fact label="Listing" value={fields.listing} extra="LLPs have no shares" />
+              <Fact label="State, year" value={fields.state} muted />
+            </>
           )}
           <Fact label="Company type" value={fields.type} wide />
         </dl>

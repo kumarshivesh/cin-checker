@@ -70,6 +70,49 @@ describe('telling CINs, LLPINs and other IDs apart', () => {
   })
 })
 
+// Found by testing the live page: a letter from another alphabet that looks
+// exactly like an English one (copied from a PDF, or typed on another keyboard).
+describe('look-alike letters from other alphabets', () => {
+  it('explains a Cyrillic letter in an LLPIN, and suggests the fix', () => {
+    const result = one('\u0410AB-6406') // Cyrillic А
+    expect(result).toMatchObject({ kind: 'llpin', verdict: 'invalid', suggestion: 'AAB-6406' })
+    expect(result.issues[0].message).toContain('Character 1 is “А”, a Cyrillic letter that looks like the English A')
+  })
+
+  it('explains a Cyrillic letter in a CIN, and suggests the fix', () => {
+    const result = one('L17110MH1973\u0420LC019786') // Cyrillic Р
+    expect(result.verdict).toBe('invalid')
+    expect(result.issues[0].message).toBe(
+      'Character 13 is “Р”, a Cyrillic letter that looks like the English P, but the company type code can only have English letters.',
+    )
+    expect(result.suggestion).toBe('L17110MH1973PLC019786')
+  })
+
+  it('suggests a zero for a Cyrillic О where a digit belongs', () => {
+    expect(one('L17110MH1973PLC\u041E19786').suggestion).toBe('L17110MH1973PLC019786')
+  })
+
+  it('explains a Greek letter too', () => {
+    const result = one('L17110\u039AA1973PLC019786') // Greek Κ
+    expect(result.issues[0].message).toContain('a Greek letter that looks like the English K')
+    expect(result.suggestion).toBe('L17110KA1973PLC019786')
+  })
+
+  it('says when a letter is not English at all', () => {
+    expect(one('L17110MH1973PL\u00C7019786').issues[0].message).toContain('“Ç”, which is not an English letter')
+  })
+})
+
+describe('several IDs on one line', () => {
+  it('checks each of them', () => {
+    const { results } = check('L17110MH1973PLC019786 AAB-6406')
+    expect(results.map((r) => [r.line, r.kind, r.verdict])).toEqual([
+      [1, 'cin', 'valid'],
+      [1, 'llpin', 'valid'],
+    ])
+  })
+})
+
 describe('tidying notes', () => {
   it('notes the capitals and the added hyphen for a messy LLPIN', () => {
     expect(one('aab6406').tidied).toEqual(['Made letters capital', 'Added the missing hyphen'])

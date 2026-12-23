@@ -7,6 +7,7 @@ import {
   formatNumber,
   hasErrors,
   isDigit,
+  isForeignLetter,
   isLetter,
   listNumbers,
   partStatus,
@@ -249,7 +250,8 @@ function wrongCharsMessage(part: CinPart, id: string, indexes: number[]): string
   if (part.key === 'listing') {
     return `A CIN starts with L (listed) or U (unlisted), but character 1 is ${describeChar(id[0])}.`
   }
-  const kind = part.kind === 'digit' ? 'digits' : 'letters'
+  // "English letters" when the wrong character is itself a letter, like Cyrillic Р.
+  const kind = part.kind === 'digit' ? 'digits' : indexes.some((i) => isForeignLetter(id[i])) ? 'English letters' : 'letters'
   if (indexes.length === 1) {
     return `Character ${indexes[0] + 1} is ${describeChar(id[indexes[0]])}, but the ${part.name} can only have ${kind}.`
   }

@@ -52,7 +52,8 @@ export function SegmentedId({ result }: { result: IdCheck }) {
     <span className="font-mono text-[0.9375rem] tracking-wide [overflow-wrap:anywhere]">
       {result.parts.map((part, index) => (
         <Fragment key={part.key}>
-          {isLlpin && index > 0 && <span className="text-gray-400">-</span>}
+          {/* The hyphen is part of the LLPIN, so it is as readable as the rest. */}
+          {isLlpin && index > 0 && '-'}
           <span title={part.label} className={`${PART_STYLE[part.status]} ${!isLlpin && index < last ? 'mr-[0.45ch]' : ''}`}>
             {part.text === '' ? (
               <span className="text-red-400 select-none" aria-hidden>

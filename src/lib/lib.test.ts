@@ -61,8 +61,13 @@ describe('labels', () => {
     })
   })
 
-  it('describes an LLP without inventing a state or year', () => {
-    expect(fieldsOf(resultsOf('AAB-6406')[0])).toMatchObject({ entity: 'LLP', listing: 'Not applicable', state: '', year: '' })
+  it('says plainly that an LLP is not listed, and has no state or year in its LLPIN', () => {
+    expect(fieldsOf(resultsOf('AAB-6406')[0])).toMatchObject({
+      entity: 'LLP',
+      listing: 'Not listed',
+      state: 'Not in an LLPIN',
+      year: 'Not in an LLPIN',
+    })
   })
 })
 

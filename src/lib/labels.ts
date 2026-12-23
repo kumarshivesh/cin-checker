@@ -44,7 +44,16 @@ export function fieldsOf(result: EntryResult): Fields {
   const details = result.details
   if (!details) return EMPTY
   if (details.entity === 'llp') {
-    return { ...EMPTY, entity: 'LLP', listing: 'Not applicable', type: 'Limited liability partnership' }
+    // An LLP has no shares, so it can never be listed. Its LLPIN does not
+    // carry a state or a year, so we say so rather than leave a blank.
+    return {
+      ...EMPTY,
+      entity: 'LLP',
+      listing: 'Not listed',
+      state: 'Not in an LLPIN',
+      year: 'Not in an LLPIN',
+      type: 'Limited liability partnership',
+    }
   }
   return {
     entity: 'Company',

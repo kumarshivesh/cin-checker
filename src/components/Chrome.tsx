@@ -19,7 +19,8 @@ export function Header() {
           <Logo className="size-7" />
           CIN checker
         </a>
-        <a href="#good-to-know" className="text-sm font-medium text-gray-600 hover:text-ink">
+        {/* min-h-10 and padding give a tap target of at least 40px. */}
+        <a href="#good-to-know" className="-mr-2 inline-flex min-h-10 items-center px-2 text-sm font-medium text-gray-600 hover:text-ink">
           How it works
         </a>
       </div>
@@ -73,7 +74,7 @@ export function Footer() {
         </p>
         <a
           href={REPO_URL}
-          className="inline-flex shrink-0 items-center gap-1 font-medium text-gray-600 hover:text-ink"
+          className="-my-2.5 inline-flex min-h-10 shrink-0 items-center gap-1 self-start font-medium text-gray-600 hover:text-ink"
           target="_blank"
           rel="noreferrer"
         >

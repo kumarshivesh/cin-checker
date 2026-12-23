@@ -170,8 +170,8 @@ These are flagged, not rejected, because a real CIN could look like this.
 Format: **3 capital letters, a hyphen, 4 digits.** Example: `AAB-6406`.
 
 - The letters are given in order: AAA, AAB … AAZ, ABA … Real LLPINs seen run from `AAB-6406` to `ACV-6391`. We accept any three letters and do not guess where the sequence is now.
-- An LLPIN contains **no state, no year and no listing status**. The results say this plainly ("Not part of an LLPIN") instead of leaving blanks.
-- LLPs have no shares, so they are **never listed**.
+- An LLPIN contains **no state and no year**. The results say "Not in an LLPIN" instead of leaving blanks.
+- LLPs have no shares, so they are **never listed**. The Listing column says "Not listed", with the note "LLPs have no shares".
 - LLPs exist only since the LLP Act 2008, so no LLP is older than 2009. We cannot check this from the LLPIN itself.
 
 **Foreign LLP numbers (FLLPIN):** MCA forms mention them, but we found no official format or real example. We do not treat them separately.
@@ -209,10 +209,11 @@ Fixed, with a small "tidied" note:
 - wrapping quotes, brackets and trailing punctuation from spreadsheets and CSV files
 - an LLPIN with a missing hyphen (`AAB6406`) or a dash instead of a hyphen (`AAB–6406`)
 
-Splitting: the brief asks for one ID per line. We also split on commas, semicolons and tabs, because a row copied from a spreadsheet pastes with tabs. Blank lines are ignored. Duplicates are checked, and the second one is flagged ("Same as line 3").
+Splitting: the brief asks for one ID per line. We also split on commas, semicolons and tabs, because a row copied from a spreadsheet pastes with tabs. Several **complete** IDs on one line separated by spaces (`L17110MH1973PLC019786 AAB-6406`) are checked separately. One ID written with spaces (`L 17110 MH 1973 PLC 019786`) stays together. Blank lines are ignored. Duplicates are checked, and the second one is flagged ("Repeat of line 3").
 
 **Errors**, with a suggestion where possible:
 - A letter where a digit belongs, or a digit where a letter belongs. The usual swaps are O↔0, I↔1, S↔5, B↔8 and Z↔2. A suggestion is offered **only if the swap makes the whole CIN valid**.
+- A letter from another alphabet that looks exactly like an English one, such as Cyrillic `Р` for `P` or Greek `Κ` for `K`. These are invisible to the eye and arrive through copying from PDFs or typing on another keyboard. The message names the look-alike ("a Cyrillic letter that looks like the English P"), and the fix swaps in the English letter.
 - Wrong length. The checker says which part is too short or too long.
 - An unknown state code, an unknown type code, a year out of range, or a first letter that is not L or U. Every broken part is listed, not just the first one.
 

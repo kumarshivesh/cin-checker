@@ -2,6 +2,7 @@
 // every entry and a summary.
 import { checkCin } from './checkCin'
 import { checkLlpin } from './checkLlpin'
+import { toEnglishShape } from './lookalikes'
 import { detectOtherId, notAnId } from './otherIds'
 import { splitEntries, tidy } from './tidy'
 import type { EntryResult, IdCheck, Summary } from './types'
@@ -34,14 +35,18 @@ export function checkList(text: string, options: CheckOptions = {}): { results: 
 
 /** Decides what kind of ID a tidied entry is, then checks it. `input` is the text as pasted. */
 export function checkId(id: string, currentYear: number, input: string = id): IdCheck {
-  if (/^[A-Z]{3}-?\d{4}$/.test(id)) return checkLlpin(id)
+  // Look-alike letters from other alphabets (Cyrillic А for A) are swapped for
+  // English ones only to recognise the shape. The checks run on the real text,
+  // so they point the look-alike out.
+  const shape = toEnglishShape(id)
+  if (/^[A-Z]{3}-?\d{4}$/.test(shape)) return checkLlpin(id)
 
   // The only punctuation an ID can have is the hyphen in an LLPIN.
   const compact = id.replace(/[-.]/g, '')
   const other = detectOtherId(compact)
   if (other) return other
-  if (looksLikeLlpin(id, compact)) return checkLlpin(id)
-  if (looksLikeCin(compact)) return checkCin(compact, currentYear)
+  if (looksLikeLlpin(shape, toEnglishShape(compact))) return checkLlpin(id)
+  if (looksLikeCin(toEnglishShape(compact))) return checkCin(compact, currentYear)
   return notAnId(id, input)
 }
 

@@ -1,3 +1,4 @@
+import { englishTwin } from './lookalikes'
 import type { Issue, Part, Verdict } from './types'
 
 /** Any error makes an entry invalid; otherwise any warning makes it "check". */
@@ -20,10 +21,19 @@ export function partStatus(issues: Issue[], key: string): Part['status'] {
 export const isLetter = (ch: string): boolean => /^[A-Z]$/.test(ch)
 export const isDigit = (ch: string): boolean => /^[0-9]$/.test(ch)
 
-/** "the letter O", "the digit 0" or "#", for messages. */
+/** A letter, but not an English one: Cyrillic Р, Greek Κ, Ç, … */
+export const isForeignLetter = (ch: string): boolean => /^\p{L}$/u.test(ch) && !isLetter(ch)
+
+const scriptOf = (ch: string) =>
+  /\p{Script=Cyrillic}/u.test(ch) ? 'Cyrillic' : /\p{Script=Greek}/u.test(ch) ? 'Greek' : 'foreign'
+
+/** "the letter O", "the digit 0", "“Р”, a Cyrillic letter that looks like the English P" or "“#”", for messages. */
 export function describeChar(ch: string): string {
   if (isLetter(ch)) return `the letter ${ch}`
   if (isDigit(ch)) return `the digit ${ch}`
+  const twin = englishTwin(ch)
+  if (twin) return `“${ch}”, a ${scriptOf(ch)} letter that looks like the English ${twin}`
+  if (isForeignLetter(ch)) return `“${ch}”, which is not an English letter`
   return `“${ch}”`
 }
 

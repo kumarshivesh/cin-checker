@@ -34,8 +34,8 @@ export function InputPanel({ value, onChange, onExample, onClear, entryCount, te
         autoCapitalize="characters"
         autoComplete="off"
         autoCorrect="off"
-        // 16px on phones, so iOS does not zoom in when the box is tapped.
-        className="mt-3 block h-52 w-full resize-y rounded-xl border-0 bg-gray-50 px-4 py-3 font-mono text-base leading-7 tracking-wide text-ink ring-1 ring-gray-300 ring-inset transition-colors placeholder:font-sans placeholder:tracking-normal placeholder:text-gray-400 focus:bg-white focus:ring-2 focus:ring-brand-500 focus-visible:outline-none sm:h-56 sm:text-[0.9375rem]"
+        // 16px at every size: below that, iPhones and iPads zoom in when the box is tapped.
+        className="mt-3 block h-52 w-full resize-y rounded-xl border-0 bg-gray-50 px-4 py-3 font-mono text-base leading-7 tracking-wide text-ink ring-1 ring-gray-300 ring-inset transition-colors placeholder:font-sans placeholder:tracking-normal placeholder:text-gray-500 focus:bg-white focus:ring-2 focus:ring-brand-500 focus-visible:outline-none sm:h-56"
       />
 
       <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-3">

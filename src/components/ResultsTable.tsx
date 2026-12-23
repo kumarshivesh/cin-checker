@@ -46,7 +46,7 @@ function Row({ result, onFix }: { result: EntryResult; onFix: (result: EntryResu
   return (
     <tbody className="border-t border-gray-100 align-top first-of-type:border-t-0">
       <tr>
-        <td className={`${cell} pr-3 pl-6 font-mono text-xs leading-6 text-gray-400 tabular-nums`}>{result.line}</td>
+        <td className={`${cell} pr-3 pl-6 font-mono text-xs leading-6 text-gray-500 tabular-nums`}>{result.line}</td>
         <td className={`${cell} min-w-56`}>
           <SegmentedId result={result} />
           <RowNotes result={result} />
@@ -62,8 +62,12 @@ function Row({ result, onFix }: { result: EntryResult; onFix: (result: EntryResu
         ) : fields.entity === 'LLP' ? (
           <>
             <td className={`${cell} leading-6`}>LLP</td>
-            <td colSpan={3} className={`${cell} leading-6 text-gray-500`}>
-              An LLPIN has no listing, state or year
+            <td className={`${cell} leading-6`}>
+              {fields.listing}
+              <div className="text-xs leading-5 text-gray-500">LLPs have no shares</div>
+            </td>
+            <td colSpan={2} className={`${cell} leading-6 text-gray-500`}>
+              {fields.state}
             </td>
             <td className={`${cell} pr-6 leading-6`}>{fields.type}</td>
           </>

@@ -123,4 +123,27 @@ describe('splitEntries: one ID per line (commas, semicolons and tabs also work)'
   it('returns nothing for empty input', () => {
     expect(splitEntries('')).toEqual([])
   })
+
+  it('splits complete IDs that share a line, separated by spaces', () => {
+    expect(splitEntries('L17110MH1973PLC019786 AAB-6406  aab6407')).toEqual([
+      { line: 1, input: 'L17110MH1973PLC019786' },
+      { line: 1, input: 'AAB-6406' },
+      { line: 1, input: 'aab6407' },
+    ])
+  })
+
+  it('keeps a CIN written with spaces together', () => {
+    expect(splitEntries('L 17110 MH 1973 PLC 019786')).toHaveLength(1)
+  })
+
+  it('keeps an ID with words after it together (so the name can be pointed out)', () => {
+    expect(splitEntries('L17110MH1973PLC019786 Reliance Industries')).toHaveLength(1)
+  })
+})
+
+describe('tidy: letters from other alphabets', () => {
+  it('makes them capital too, so they can be compared', () => {
+    // Cyrillic small а becomes Cyrillic capital А (it still looks like A).
+    expect(tidy('\u0430ab-6406')).toEqual({ id: '\u0410AB-6406', notes: ['Made letters capital'] })
+  })
 })

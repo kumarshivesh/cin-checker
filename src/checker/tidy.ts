@@ -1,12 +1,23 @@
 // Turns pasted text into clean IDs. The rule (docs/cin-format.md §8):
 // harmless mess is fixed and noted; wrong characters are left for the checks.
 
+// A complete CIN or LLPIN, to spot several on one line separated by spaces.
+const WHOLE_ID = /^(?:[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}|[A-Z]{3}-?\d{4})$/i
+
 /** Splits pasted text into entries: one per line, and also on commas, semicolons and tabs. */
 export function splitEntries(text: string): { line: number; input: string }[] {
   const entries: { line: number; input: string }[] = []
   text.split(/\r\n|[\n\r\u2028\u2029\u0085]/).forEach((lineText, index) => {
     for (const piece of lineText.split(/[,;\t]/)) {
-      if (piece.trim() !== '') entries.push({ line: index + 1, input: piece })
+      if (piece.trim() === '') continue
+      // Complete IDs separated by spaces are separate entries. One ID written
+      // with spaces, like "L 17110 MH 1973 PLC 019786", stays together.
+      const words = piece.trim().split(/\s+/)
+      if (words.length > 1 && words.every((word) => WHOLE_ID.test(word))) {
+        for (const word of words) entries.push({ line: index + 1, input: word })
+      } else {
+        entries.push({ line: index + 1, input: piece })
+      }
     }
   })
   return entries
@@ -83,7 +94,8 @@ export function tidy(input: string): { id: string; notes: string[] } {
   if (noSpaces !== id) notes.add('Removed spaces')
   id = noSpaces.replace(DASHES, '-')
 
-  if (/[a-z]/.test(id)) {
+  // Any lowercase letter, from any alphabet (Cyrillic а too, so it can be compared).
+  if (/\p{Ll}/u.test(id)) {
     id = id.toUpperCase()
     notes.add('Made letters capital')
   }
